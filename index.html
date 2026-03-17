@@ -8,22 +8,20 @@
 body {
   margin: 0;
   overflow: hidden;
-  background: radial-gradient(circle at center, #050510, #000);
+  background: radial-gradient(circle at center, #000010, #000000);
   font-family: Arial, sans-serif;
+  color: white;
 }
 
 /* ESTRELLAS */
-.stars {
+.stars::after {
+  content: "";
+  position: fixed;
   width: 100%;
   height: 100%;
-  position: absolute;
-  background: url("https://www.transparenttextures.com/patterns/stardust.png");
-  animation: moveStars 60s linear infinite;
-}
-
-@keyframes moveStars {
-  from {background-position: 0 0;}
-  to {background-position: 10000px 5000px;}
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.5;
 }
 
 /* SOL */
@@ -31,17 +29,17 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 120px;
-  height: 120px;
+  width: 150px;
+  height: 150px;
   background: radial-gradient(circle, #ffcc00, #ff6600);
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 50px #ff9900;
+  box-shadow: 0 0 80px #ff9900;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
   font-weight: bold;
+  font-size: 20px;
 }
 
 /* ÓRBITAS */
@@ -49,9 +47,10 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px dashed rgba(255,255,255,0.1);
+  border: 1px dashed rgba(255,255,255,0.15);
   border-radius: 50%;
   transform: translate(-50%, -50%);
+  animation: rotate linear infinite;
 }
 
 /* PLANETAS */
@@ -62,22 +61,56 @@ body {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-align: center;
 }
 
-/* ANIMACIÓN */
+/* TEXTO DEL PLANETA */
+.label {
+  position: absolute;
+  top: 110%;
+  width: 100px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ROTACIÓN */
 @keyframes rotate {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-/* MENSAJE */
-.message {
-  position: absolute;
-  bottom: 20px;
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: #111;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 300px;
   text-align: center;
+}
+
+button {
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: none;
+  background: #ff6600;
   color: white;
-  font-size: 18px;
+  border-radius: 5px;
 }
 </style>
 </head>
@@ -88,44 +121,46 @@ body {
 
 <div class="sun">Mary</div>
 
-<!-- ÓRBITA 1 -->
-<div class="orbit" style="width:200px;height:200px;animation: rotate 10s linear infinite;">
-  <div class="planet" style="width:30px;height:30px;background: radial-gradient(circle,#6ec6ff,#1e88e5);" onclick="showMessage('Eres increíble, nunca olvides eso ✨')"></div>
+<!-- PLANETA 1 -->
+<div class="orbit" style="width:220px;height:220px;animation-duration:10s;">
+  <div class="planet" style="width:35px;height:35px;background: linear-gradient(#6ec6ff,#1e88e5);" onclick="openPopup('Eres increíble, nunca olvides eso ✨')">
+    <div class="label">Tu esencia</div>
+  </div>
 </div>
 
-<!-- ÓRBITA 2 -->
-<div class="orbit" style="width:300px;height:300px;animation: rotate 15s linear infinite;">
-  <div class="planet" style="width:40px;height:40px;background: radial-gradient(circle,#ff8a80,#c62828);" onclick="showMessage('Tu sonrisa hace que todo sea más bonito 😊')"></div>
+<!-- PLANETA 2 -->
+<div class="orbit" style="width:320px;height:320px;animation-duration:15s;">
+  <div class="planet" style="width:45px;height:45px;background: linear-gradient(#ff8a80,#c62828);" onclick="openPopup('Tu sonrisa hace que todo sea más bonito 😊')">
+    <div class="label">Tu sonrisa</div>
+  </div>
 </div>
 
-<!-- ÓRBITA 3 -->
-<div class="orbit" style="width:400px;height:400px;animation: rotate 20s linear infinite;">
-  <div class="planet" style="width:50px;height:50px;background: radial-gradient(circle,#a5d6a7,#2e7d32);" onclick="showMessage('Me gusta verte feliz, se nota cuando brillas ✨')"></div>
+<!-- PLANETA 3 -->
+<div class="orbit" style="width:420px;height:420px;animation-duration:20s;">
+  <div class="planet" style="width:55px;height:55px;background: linear-gradient(#a5d6a7,#2e7d32);" onclick="openPopup('Me gusta verte feliz, se nota cuando brillas ✨')">
+    <div class="label">Tu brillo</div>
+  </div>
 </div>
 
 <!-- PLANETA CON ANILLO -->
-<div class="orbit" style="width:500px;height:500px;animation: rotate 25s linear infinite;">
-  <div class="planet" style="width:60px;height:60px;background: radial-gradient(circle,#d1c4e9,#512da8);" onclick="showMessage('Contigo, hasta lo simple se siente especial 💫')">
+<div class="orbit" style="width:520px;height:520px;animation-duration:25s;">
+  <div class="planet" style="width:65px;height:65px;background: linear-gradient(#d1c4e9,#512da8);" onclick="openPopup('Contigo, hasta lo simple se siente especial 💫')">
+    <div class="label">Contigo</div>
+
     <div style="
       position:absolute;
-      width:90px;
-      height:20px;
-      border:2px solid rgba(255,255,255,0.5);
+      width:100px;
+      height:25px;
+      border:2px solid rgba(255,255,255,0.6);
       border-radius:50%;
       top:20px;
-      left:-15px;
+      left:-18px;
       transform: rotate(20deg);
     "></div>
   </div>
 </div>
 
-<div class="message" id="message">Toca un planeta ✨</div>
-
-<script>
-function showMessage(text){
-  document.getElementById("message").innerText = text;
-}
-</script>
-
-</body>
-</html>
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div id="popupText"></div
